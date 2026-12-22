@@ -25,7 +25,7 @@ function getUserRole() {
     }).join(''));
     const payload = JSON.parse(jsonPayload);
     return payload.role;
-  } catch (e) {
+  } catch {
     return null;
   }
 }

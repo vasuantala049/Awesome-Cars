@@ -17,7 +17,7 @@ export default function MyGaragePage() {
       try {
         const data = await getMyPurchases();
         setPurchases(data);
-      } catch (err) {
+      } catch {
         setError('Failed to load your garage. Please try again later.');
       } finally {
         setLoading(false);

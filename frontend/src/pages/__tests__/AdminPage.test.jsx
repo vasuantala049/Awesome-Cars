@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import AdminPage from '../../pages/AdminPage';
 import * as vehicleService from '../../services/vehicleService';
@@ -37,7 +37,7 @@ describe('AdminPage', () => {
       expect(screen.getByLabelText(/make/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/model/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/price/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/quantity/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/^quantity$/i)).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /save vehicle/i })).toBeInTheDocument();
     });
   });

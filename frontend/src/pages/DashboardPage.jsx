@@ -29,7 +29,7 @@ export default function DashboardPage() {
     try {
       const data = await getVehicles();
       setVehicles(data);
-    } catch (err) {
+    } catch {
       setError('Failed to load vehicles. Please try again later.');
     } finally {
       setLoading(false);
@@ -53,7 +53,7 @@ export default function DashboardPage() {
     try {
       const data = await searchVehicles({ make, category });
       setVehicles(data);
-    } catch (err) {
+    } catch {
       setError('Failed to load vehicles.');
     } finally {
       setLoading(false);
@@ -79,7 +79,7 @@ export default function DashboardPage() {
       setVehicles((prev) =>
         prev.map((v) => (v.id === id ? updatedVehicle : v))
       );
-    } catch (err) {
+    } catch {
       setError('Failed to purchase vehicle.');
     }
   };

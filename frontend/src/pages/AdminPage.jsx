@@ -34,7 +34,7 @@ export default function AdminPage() {
     try {
       const data = await getVehicles();
       setVehicles(data);
-    } catch (err) {
+    } catch {
       setError('Failed to load vehicles');
     } finally {
       setLoading(false);
@@ -69,7 +69,7 @@ export default function AdminPage() {
       setCategory('');
       setPrice('');
       setQuantity('');
-    } catch (err) {
+    } catch {
       setError('Failed to save vehicle');
     }
   };
@@ -80,7 +80,7 @@ export default function AdminPage() {
       await deleteVehicle(id);
       // Remove deleted vehicle from local state
       setVehicles(vehicles.filter((v) => v.id !== id));
-    } catch (err) {
+    } catch {
       setError('Failed to delete vehicle');
     }
   };
@@ -99,7 +99,7 @@ export default function AdminPage() {
       setVehicles(vehicles.map((v) => (v.id === id ? updated : v)));
       // Clear the restock input for this vehicle
       setRestockAmounts((prev) => ({ ...prev, [id]: '' }));
-    } catch (err) {
+    } catch {
       setError('Failed to restock vehicle');
     }
   };
