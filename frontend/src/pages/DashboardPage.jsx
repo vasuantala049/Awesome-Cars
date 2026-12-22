@@ -124,7 +124,7 @@ export default function DashboardPage() {
               <option value="">All Categories</option>
               <option value="SEDAN">Sedan</option>
               <option value="SUV">SUV</option>
-              <option value="TRUCK">Truck</option>
+              <option value="TRUCK">Khataaro</option>
               <option value="SPORTS">Sports</option>
             </select>
           </div>
