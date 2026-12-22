@@ -1,0 +1,55 @@
+services:
+  database:
+    image: postgres:16
+    environment:
+      # Development-only fallbacks allow one-command local startup.
+      # Override via deploy/compose/.env (see .env.example).
+      POSTGRES_DB: ${POSTGRES_DB:-dealership}
+      POSTGRES_USER: ${POSTGRES_USER:-dealership}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dealership} -d ${POSTGRES_DB:-dealership}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-net
+
+  backend:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_HOST: database
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-dealership}
+      POSTGRES_USER: ${POSTGRES_USER:-dealership}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      JWT_SECRET: ${JWT_SECRET:-development-only-development-only-development-only-1234}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - app-net
+
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    ports:
+      # Loopback-only for local development
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - backend
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
